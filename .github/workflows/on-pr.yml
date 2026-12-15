@@ -1,0 +1,17 @@
+name: on-pr
+run-name: on-pr on ${{ github.ref }}
+
+# The org ruleset requires an "on-pr" check before merging into main.
+on:
+  pull_request:
+    branches: ["main"]
+
+concurrency:
+  group: on-pr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  on-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No checks available"
